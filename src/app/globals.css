@@ -1,0 +1,231 @@
+/* ---------- Opción "Esencial" (por defecto) ---------- */
+@import "@fontsource/inter-tight/300.css";
+@import "@fontsource/inter-tight/500.css";
+@import "@fontsource/inter-tight/600.css";
+@import "@fontsource/inter-tight/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+/* ---------- Opción "Brasa" ---------- */
+@import "@fontsource/oswald/500.css";
+@import "@fontsource/oswald/700.css";
+@import "@fontsource/playfair-display/600.css";
+@import "@fontsource/playfair-display/500-italic.css";
+@import "@fontsource/playfair-display/600-italic.css";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+/* ---------- Opción "Fogón" ---------- */
+@import "@fontsource/anton/400.css";
+@import "@fontsource/fraunces/600.css";
+@import "@fontsource/fraunces/500-italic.css";
+@import "@fontsource/fraunces/600-italic.css";
+@import "@fontsource/manrope/400.css";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/manrope/700.css";
+/* ---------- Opción "Ahumado" ---------- */
+@import "@fontsource/big-shoulders-display/800";
+@import "@fontsource/big-shoulders-display/900";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/600.css";
+@import "@fontsource/dm-sans/700.css";
+/* ---------- Opción "Sobremesa" ---------- */
+@import "@fontsource/bricolage-grotesque/800.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/500-italic.css";
+@import "@fontsource/cormorant-garamond/600-italic.css";
+@import "@fontsource/outfit/400.css";
+@import "@fontsource/outfit/500.css";
+@import "@fontsource/outfit/600.css";
+@import "@fontsource/outfit/700.css";
+/* Los navegadores solo descargan los archivos de la opción activa. */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Variables tipográficas por opción (ver src/lib/typography.ts) */
+  :root,
+  [data-type="esencial"] {
+    --font-display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    --font-serif: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+    --display-weight: 700;
+    --display-tracking: -0.035em;
+    --display-leading: 1;
+    --display-case: none;
+    --accent-style: normal;
+    --accent-weight: 300;
+    --serif-scale: 0.92;
+  }
+  [data-type="brasa"] {
+    --font-display: "Oswald", Impact, sans-serif;
+    --font-serif: "Playfair Display", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+    --display-weight: 700;
+    --display-tracking: -0.01em;
+    --display-leading: 0.92;
+    --serif-scale: 1;
+  }
+  [data-type="fogon"] {
+    --font-display: "Anton", Impact, sans-serif;
+    --font-serif: "Fraunces", Georgia, serif;
+    --font-sans: "Manrope", system-ui, sans-serif;
+    --display-weight: 400;
+    --display-tracking: 0.005em;
+    --display-leading: 0.95;
+    --serif-scale: 1;
+  }
+  [data-type="ahumado"] {
+    --font-display: "Big Shoulders Display", Impact, sans-serif;
+    --font-serif: "Instrument Serif", Georgia, serif;
+    --font-sans: "DM Sans", system-ui, sans-serif;
+    --display-weight: 900;
+    --display-tracking: 0.01em;
+    --display-leading: 0.88;
+    --serif-scale: 1.08;
+  }
+  [data-type="sobremesa"] {
+    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --font-serif: "Cormorant Garamond", Georgia, serif;
+    --font-sans: "Outfit", system-ui, sans-serif;
+    --display-weight: 800;
+    --display-tracking: -0.035em;
+    --display-leading: 0.9;
+    --serif-scale: 1.12;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: transparent;
+    background: #0f0d0c;
+  }
+
+  body {
+    @apply bg-charcoal font-sans text-cream antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    @apply bg-terracota text-cream;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-terracota-light ring-offset-2 ring-offset-charcoal;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-terracota text-cream shadow-[0_10px_40px_-10px_rgba(226,105,10,0.7)] hover:bg-[#F07A12] hover:shadow-[0_14px_50px_-8px_rgba(255,138,31,0.7)];
+  }
+  .btn-dark {
+    @apply btn bg-charcoal text-cream hover:bg-charcoal-800;
+  }
+  .btn-light {
+    @apply btn bg-cream text-charcoal hover:bg-white;
+  }
+  .btn-outline {
+    @apply btn border border-charcoal/20 text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-cream;
+  }
+  .btn-ghost-light {
+    @apply btn border border-cream/25 text-cream hover:border-cream hover:bg-cream hover:text-charcoal;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-terracota-light;
+  }
+  .display {
+    @apply font-display;
+    text-transform: var(--display-case, uppercase);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    line-height: var(--display-leading);
+  }
+  /* Acento en itálica serif; se escala según la opción para igualar el tamaño óptico */
+  .accent {
+    @apply font-serif normal-case;
+    font-style: var(--accent-style, italic);
+    font-weight: var(--accent-weight, 500);
+    font-size: calc(1em * var(--serif-scale));
+    letter-spacing: -0.02em;
+  }
+  .section {
+    @apply py-20 md:py-28;
+  }
+  .field {
+    @apply w-full rounded-xl border border-charcoal/15 bg-white px-4 py-3 text-sm text-charcoal placeholder:text-charcoal-500 transition focus:border-terracota focus:outline-none focus:ring-2 focus:ring-terracota/20;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-charcoal-700;
+  }
+}
+
+@layer utilities {
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+  }
+  /* Textura de pizarra: vignette + manchas de calor */
+  .slate {
+    background-color: #161311;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% 110%, rgba(226, 105, 10, 0.28), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(255, 255, 255, 0.04), transparent 60%),
+      radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
+  }
+  [data-type="esencial"] .text-fire {
+    background: none;
+    color: #fc7800;
+  }
+  .text-fire {
+    background: linear-gradient(180deg, #FFC27A 0%, #FC7800 50%, #C2500A 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-outline {
+    -webkit-text-stroke: 1px rgba(250, 247, 242, 0.35);
+    color: transparent;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}

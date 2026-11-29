@@ -1,0 +1,18 @@
+# dependencias
+/node_modules
+
+# build
+/.next/
+/out/
+*.tsbuildinfo
+next-env.d.ts.bak
+
+# entorno
+.env
+.env*.local
+
+# sistema
+.DS_Store
+npm-debug.log*
+.vercel
+.netlify
