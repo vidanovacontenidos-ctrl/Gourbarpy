@@ -134,7 +134,17 @@ git push -u origin main
 1. [app.netlify.com/start](https://app.netlify.com/start) → importá el repositorio.
 2. El archivo `netlify.toml` ya define `npm run build` y la carpeta `out`. → *Deploy*.
 
-### 2c. Hosting tradicional (cPanel, etc.)
+### 2c. Cloudflare Pages
+
+1. Cloudflare → **Workers & Pages → Create → Pages → Connect to Git** y elegí el repo.
+2. Configuración de build:
+   - **Framework preset:** `Next.js (Static HTML Export)` (no el "Next.js" común)
+   - **Build command:** `npm run build`
+   - **Build output directory:** `out`
+   - **Variable de entorno:** `NODE_VERSION = 20` (el archivo `.node-version` ya lo indica)
+3. *Save and Deploy*. Luego, en *Custom domains*, conectá el dominio.
+
+### 2d. Hosting tradicional (cPanel, etc.)
 
 Ejecutá `npm run build` y subí **el contenido de la carpeta `out/`** a `public_html`.
 
