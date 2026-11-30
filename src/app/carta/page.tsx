@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, MessageCircle } from "lucide-react";
 import { Logo } from "@/components/Logo";
-import { MenuSection } from "@/components/MenuSection";
+import { CartaMenu } from "@/components/CartaMenu";
 import { CartDrawer } from "@/components/CartDrawer";
 import { CartaOrderButton, CartaOrderBar } from "@/components/CartaOrderButton";
 import { Footer } from "@/components/Footer";
@@ -40,7 +40,7 @@ export default function CartaPage() {
         </div>
       </header>
       <main className="pt-16">
-        <MenuSection showPrices />
+        <CartaMenu />
       </main>
       <Footer />
       <CartaOrderBar />

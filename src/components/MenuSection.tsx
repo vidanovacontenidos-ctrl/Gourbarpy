@@ -11,11 +11,12 @@ import { Embers } from "./Embers";
 import { Reveal } from "./Reveal";
 import { useApp } from "./providers/AppProvider";
 import { PedidosYaLink } from "./PedidosYaLink";
+import { DishCompact } from "./DishCompact";
 
 type Filter = CategoryId | "todos";
 
 /* ---------- Control de cantidad compartido ---------- */
-function AddControl({ item, compact = false }: { item: MenuItem; compact?: boolean }) {
+export function AddControl({ item, compact = false }: { item: MenuItem; compact?: boolean }) {
   const { lines, add, setQty, lastAdded } = useApp();
   const qty = lines.find((l) => l.id === item.id)?.qty ?? 0;
 
@@ -156,6 +157,13 @@ function CategoryBlock({ items }: { items: MenuItem[] }) {
   const rows = items.filter((i) => !(i.cutout ?? i.image));
   return (
     <>
+      {/* Celular: tarjetas compactas, fáciles de recorrer */}
+      <div className="grid gap-3 sm:hidden">
+        {items.map((item) => (
+          <DishCompact key={item.id} item={item} />
+        ))}
+      </div>
+      <div className="hidden sm:block">
       {showcase.length > 0 && (
         <motion.div layout className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           <AnimatePresence mode="popLayout">
@@ -174,6 +182,7 @@ function CategoryBlock({ items }: { items: MenuItem[] }) {
           </AnimatePresence>
         </ul>
       )}
+      </div>
     </>
   );
 }
