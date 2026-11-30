@@ -124,8 +124,8 @@ export function CartDrawer() {
                       {entries.map((e) => (
                         <li key={e.id} className="flex gap-3">
                           <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-cream-200">
-                            {e.item.image ? (
-                              <Image src={e.item.image} alt="" fill sizes="64px" className="object-cover" />
+                            {e.item.cutout ?? e.item.image ? (
+                              <Image src={(e.item.cutout ?? e.item.image) as string} alt="" fill sizes="64px" className={e.item.cutout ? "object-contain p-1" : "object-cover"} />
                             ) : (
                               <UtensilsCrossed className="absolute inset-0 m-auto h-6 w-6 text-terracota/60" aria-hidden />
                             )}

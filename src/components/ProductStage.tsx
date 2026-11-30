@@ -34,11 +34,11 @@ interface HeroProduct {
 
 const products: HeroProduct[] = [
   { itemId: "hamburguesa-gourbar", image: "/images/prod-burger.webp", kicker: "La de la casa" },
-  { itemId: "desmechado", image: "/images/prod-empanadas.webp", kicker: "Recién fritas" },
+  { itemId: "empanadas-caseras", image: "/images/prod-empanadas.webp", kicker: "Recién fritas" },
   { itemId: "papas-cheddar", image: "/images/prod-papas.webp", kicker: "Para picar" },
-  { itemId: "panini-pollo", image: "/images/prod-ciabatta.webp", kicker: "Paninis" },
+  { itemId: "panini-pollo", image: "/images/dish-panini-pollo.webp", kicker: "Paninis" },
   { itemId: "paraguayita", image: "/images/prod-picada.webp", kicker: "Para compartir" },
-  { itemId: "pizza-mitad", image: "/images/prod-pizza.webp", kicker: "Recién horneada" },
+  { itemId: "pizza-pepperoni", image: "/images/prod-pizza.webp", kicker: "Recién horneada" },
 ];
 
 const SHOW_MS = 5200; // tiempo que cada producto queda en escena (sin contar el giro)

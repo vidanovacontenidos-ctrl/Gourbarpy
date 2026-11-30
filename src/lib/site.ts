@@ -12,7 +12,7 @@ export const site = {
   description:
     "GourBar, gastrobar en Paraguay: hamburguesas de entrecostilla y lomo, pizzas, picadas para compartir, paninis, calzones y más. Cocina de fuego lento con alma de familia. Reservas y pedidos por WhatsApp.",
   // Dominio final (sin barra al final). Se usa en SEO, sitemap y OpenGraph.
-  url: "https://gourbar.com.py",
+  url: "https://www.gourbar.com",
   locale: "es_PY",
 
   // WhatsApp Business: formato internacional SIN "+", espacios ni guiones.
@@ -20,7 +20,7 @@ export const site = {
   whatsapp: "595983574477",
   whatsappDisplay: "+595 983 574 477",
   phone: "+595983574477",
-  email: "hola@gourbar.com.py",
+  email: "hola@gourbar.com",
 
   // Tienda oficial en PedidosYa
   pedidosYa: "https://www.pedidosya.com.py/restaurantes/villa-elisa/gourbar---villa-elisa-menu",

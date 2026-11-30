@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Bike, Check, Minus, Plus, ShoppingBag } from "lucide-react";
-import { categories, menu, type CategoryId, type MenuItem } from "@/lib/menu";
+import { categories, menu as baseMenu, menuWithPrices, type CategoryId, type MenuItem } from "@/lib/menu";
 import { priceLabel } from "@/lib/format";
 import { site } from "@/lib/site";
 import { Embers } from "./Embers";
@@ -111,7 +111,7 @@ function DishShowcase({ item, index }: { item: MenuItem; index: number }) {
       )}
       <div className="mt-4 flex items-center gap-3">
         {typeof item.price === "number" && (
-          <span className="display text-xl text-terracota-light">{priceLabel(item.price)}</span>
+          <span className="display text-xl text-terracota-light">{priceLabel(item.price)}{item.unit ? ` ${item.unit}` : ""}</span>
         )}
         <AddControl item={item} />
       </div>
@@ -143,7 +143,7 @@ function DishRow({ item }: { item: MenuItem }) {
       </div>
       <div className="flex shrink-0 items-center gap-3">
         {typeof item.price === "number" && (
-          <span className="display text-lg text-terracota-light">{priceLabel(item.price)}</span>
+          <span className="display text-lg text-terracota-light">{priceLabel(item.price)}{item.unit ? ` ${item.unit}` : ""}</span>
         )}
         <AddControl item={item} compact />
       </div>
@@ -178,7 +178,8 @@ function CategoryBlock({ items }: { items: MenuItem[] }) {
   );
 }
 
-export function MenuSection() {
+export function MenuSection({ showPrices = false }: { showPrices?: boolean } = {}) {
+  const menu = showPrices ? menuWithPrices : baseMenu;
   const [active, setActive] = useState<Filter>("hamburguesas");
   const { count, openCart } = useApp();
 
@@ -191,7 +192,7 @@ export function MenuSection() {
   };
 
   return (
-    <section id="menu" className="slate relative overflow-hidden py-20 md:py-28" aria-labelledby="menu-title">
+    <section id="menu" className="slate relative overflow-clip py-20 md:py-28" aria-labelledby="menu-title">
       <Embers density={3} />
       <div className="grain pointer-events-none absolute inset-0" />
 
@@ -203,7 +204,7 @@ export function MenuSection() {
             <span className="accent block text-4xl text-terracota-light md:text-5xl">a un toque de tu mesa.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-sm text-cream/55">
-            {site.deliveryNote} Consultá al personal por ingredientes, alérgenos y precios. Imágenes
+            {site.deliveryNote}{showPrices ? " Precios en Guaraníes." : " Consultá al personal por ingredientes, alérgenos y precios."} Imágenes
             referenciales.
           </p>
         </Reveal>
