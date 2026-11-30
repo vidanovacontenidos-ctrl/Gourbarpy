@@ -80,7 +80,7 @@ export const menu: MenuItem[] = [
     id: "hamburguesa-simple",
     name: "Hamburguesa simple",
     description: "Carne de entrecostilla y lomo, lechuga, tomate, jamón y queso mozzarella.",
-    category: "hamburguesas",
+    category: "hamburguesas", cutout: "/images/dish-hamburguesa-simple.webp",
   },
   {
     id: "lomito-completo",
@@ -94,34 +94,34 @@ export const menu: MenuItem[] = [
   },
 
   // ---------- PIZZAS ----------
-  { id: "pizza-margherita", name: "Margherita", description: "Salsa de tomate, queso mozzarella, albahaca fresca y tomate.", category: "pizzas" },
-  { id: "pizza-jamon-cocido", name: "Jamón cocido", description: "Salsa de tomate, queso mozzarella, jamón cocido y albahaca fresca.", category: "pizzas" },
+  { id: "pizza-margherita", name: "Margherita", description: "Salsa de tomate, queso mozzarella, albahaca fresca y tomate.", category: "pizzas", cutout: "/images/pizza-margherita.webp" },
+  { id: "pizza-jamon-cocido", name: "Jamón cocido", description: "Salsa de tomate, queso mozzarella, jamón cocido y albahaca fresca.", category: "pizzas", cutout: "/images/pizza-jamon-cocido.webp" },
   {
     id: "pizza-pepperoni",
     name: "Pepperoni",
     description: "Salsa de tomate, queso mozzarella, pepperoni y albahaca fresca.",
     category: "pizzas",
-    cutout: "/images/prod-pizza.webp",
+    cutout: "/images/pizza-pepperoni.webp",
   },
-  { id: "pizza-4-quesos", name: "4 quesos", description: "Salsa de tomate, queso mozzarella, queso azul, sardo y catupiry.", category: "pizzas" },
+  { id: "pizza-4-quesos", name: "4 quesos", description: "Salsa de tomate, queso mozzarella, queso azul, sardo y catupiry.", category: "pizzas", cutout: "/images/pizza-4-quesos.webp" },
   {
     id: "pizza-vegetariana",
     name: "Vegetariana",
     description: "Salsa de tomate, queso mozzarella, champiñones, aceitunas negras, cebollas y albahaca fresca.",
-    category: "pizzas",
+    category: "pizzas", cutout: "/images/pizza-vegetariana.webp",
     tags: ["Veggie"],
   },
-  { id: "pizza-panceta-cebolla", name: "Panceta y cebolla", description: "Salsa de tomate, queso mozzarella, panceta, cebollas y albahaca fresca.", category: "pizzas" },
-  { id: "pizza-jamon-crudo-rucula", name: "Jamón crudo y rúcula", description: "Salsa de tomate, queso mozzarella, jamón crudo, rúcula y parmesano.", category: "pizzas" },
+  { id: "pizza-panceta-cebolla", name: "Panceta y cebolla", description: "Salsa de tomate, queso mozzarella, panceta, cebollas y albahaca fresca.", category: "pizzas", cutout: "/images/pizza-panceta-cebolla.webp" },
+  { id: "pizza-jamon-crudo-rucula", name: "Jamón crudo y rúcula", description: "Salsa de tomate, queso mozzarella, jamón crudo, rúcula y parmesano.", category: "pizzas", cutout: "/images/pizza-jamon-crudo-rucula.webp" },
   {
     id: "pizza-pollo-catupiry",
     name: "Pollo y catupiry",
     description: "Salsa de tomate, queso mozzarella, pollo, catupiry y albahaca fresca.",
     category: "pizzas",
-    cutout: "/images/dish-pizza-pollo.webp",
+    cutout: "/images/pizza-pollo-catupiry.webp",
   },
-  { id: "pizza-champinones", name: "Champiñones", description: "Salsa de tomate, queso mozzarella, champiñones y albahaca fresca.", category: "pizzas", tags: ["Veggie"] },
-  { id: "pizza-palmitos", name: "Palmitos", description: "Salsa de tomate, queso mozzarella y palmitos.", category: "pizzas", tags: ["Veggie"] },
+  { id: "pizza-champinones", name: "Champiñones", description: "Salsa de tomate, queso mozzarella, champiñones y albahaca fresca.", category: "pizzas", cutout: "/images/pizza-champinones.webp", tags: ["Veggie"] },
+  { id: "pizza-palmitos", name: "Palmitos", description: "Salsa de tomate, queso mozzarella y palmitos.", category: "pizzas", cutout: "/images/pizza-palmitos.webp", tags: ["Veggie"] },
 
   // ---------- PICADAS ----------
   {
@@ -134,7 +134,7 @@ export const menu: MenuItem[] = [
     cutout: "/images/dish-empanadas-caseras.webp",
     tags: ["Caseras"],
   },
-  { id: "empanada-cebolla", name: "Empanada de cebolla", description: "Cebolla, huevo y queso.", category: "picadas", unit: "c/u" },
+  { id: "empanada-cebolla", name: "Empanada de cebolla", description: "Cebolla, huevo y queso.", category: "picadas", cutout: "/images/dish-empanada-cebolla.webp", unit: "c/u" },
   {
     id: "picada-milanesitas",
     name: "Picada de milanesitas",
@@ -146,13 +146,13 @@ export const menu: MenuItem[] = [
     id: "picada-milanesitas-especial",
     name: "Picada de milanesitas especial",
     description: "Milanesas de pollo, carne, jamón y queso, aceitunas, papas fritas y salsa de la casa.",
-    category: "picadas",
+    category: "picadas", cutout: "/images/dish-picada-milanesitas-especial.webp",
   },
   {
     id: "picana-al-ajo",
     name: "Picaña al ajo",
     description: "Picaña, sopa paraguaya y salsa de la casa.",
-    category: "picadas",
+    category: "picadas", cutout: "/images/dish-picana-al-ajo.webp",
     serves: "2 personas",
   },
   {
@@ -169,7 +169,7 @@ export const menu: MenuItem[] = [
     id: "picada-gourbar",
     name: "Picada GourBar",
     description: "Picaña al ajo, sopa paraguaya, croquetitas, milanesitas de pollo, aceitunas y papas rústicas.",
-    category: "picadas",
+    category: "picadas", cutout: "/images/dish-picada-gourbar.webp",
     tags: ["La de la casa"],
   },
   {
@@ -194,7 +194,7 @@ export const menu: MenuItem[] = [
     id: "panini-jamon-crudo",
     name: "Panini de jamón crudo",
     description: "Pan ciabatta, jamón crudo, queso mozzarella, tomate, albahaca fresca y pesto de albahaca.",
-    category: "paninis",
+    category: "paninis", cutout: "/images/dish-panini-jamon-crudo.webp",
   },
   {
     id: "panini-lomito",
@@ -207,16 +207,16 @@ export const menu: MenuItem[] = [
   },
 
   // ---------- CALZONES ----------
-  { id: "calzone-jamon", name: "Calzone de jamón", description: "Salsa de tomate, queso mozzarella, albahaca fresca y jamón cocido.", category: "calzones" },
-  { id: "calzone-pollo", name: "Calzone de pollo", description: "Pollo, salsa de tomate, queso mozzarella y albahaca fresca.", category: "calzones" },
-  { id: "calzone-pepperoni", name: "Calzone pepperoni", description: "Pepperoni, salsa de tomate, queso mozzarella, tomate, aceitunas y albahaca.", category: "calzones" },
+  { id: "calzone-jamon", name: "Calzone de jamón", description: "Salsa de tomate, queso mozzarella, albahaca fresca y jamón cocido.", category: "calzones", cutout: "/images/dish-calzone-jamon.webp" },
+  { id: "calzone-pollo", name: "Calzone de pollo", description: "Pollo, salsa de tomate, queso mozzarella y albahaca fresca.", category: "calzones", cutout: "/images/dish-calzone-pollo.webp" },
+  { id: "calzone-pepperoni", name: "Calzone pepperoni", description: "Pepperoni, salsa de tomate, queso mozzarella, tomate, aceitunas y albahaca.", category: "calzones", cutout: "/images/dish-calzone-pepperoni.webp" },
 
   // ---------- COMIDA SALUDABLE ----------
   {
     id: "wrap-pollo",
     name: "Wrap de pollo",
     description: "Pollo, tomate, albahaca, aceitunas, salsa de la casa y queso mozzarella.",
-    category: "saludable",
+    category: "saludable", cutout: "/images/dish-wrap-pollo.webp",
   },
   {
     id: "ensalada-caesar",
@@ -228,8 +228,8 @@ export const menu: MenuItem[] = [
   },
 
   // ---------- PAPAS FRITAS ----------
-  { id: "papas-normales", name: "Papas normales", category: "papas" },
-  { id: "papas-rusticas", name: "Papas rústicas", category: "papas" },
+  { id: "papas-normales", name: "Papas normales", category: "papas", cutout: "/images/dish-papas-normales.webp" },
+  { id: "papas-rusticas", name: "Papas rústicas", category: "papas", cutout: "/images/dish-papas-rusticas.webp" },
   {
     id: "papas-cheddar",
     name: "Papas con salsa cheddar",
@@ -239,10 +239,10 @@ export const menu: MenuItem[] = [
     tags: ["Para picar"],
     featured: true,
   },
-  { id: "papas-bravas", name: "Papas bravas", description: "Con salsa picante de la casa y alioli.", category: "papas", tags: ["Picante"] },
+  { id: "papas-bravas", name: "Papas bravas", description: "Con salsa picante de la casa y alioli.", category: "papas", cutout: "/images/dish-papas-bravas.webp", tags: ["Picante"] },
 
   // ---------- POSTRES ----------
-  { id: "helado", name: "Helado", description: "Granizado, chocolate o vainilla.", category: "postres" },
+  { id: "helado", name: "Helado", description: "Granizado, chocolate o vainilla.", category: "postres", cutout: "/images/dish-helado.webp" },
 ];
 
 /**
@@ -254,7 +254,7 @@ export const prices: Record<string, number> = {
   "hamburguesa-gourbar": 45000,
   "hamburguesa-especial": 40000,
   "hamburguesa-simple": 30000,
-  "lomito-completo": 35000,
+  "lomito-completo": 38000,
   "pizza-margherita": 60000,
   "pizza-jamon-cocido": 60000,
   "pizza-pepperoni": 65000,

@@ -4,6 +4,7 @@ import { ArrowLeft, MessageCircle } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { MenuSection } from "@/components/MenuSection";
 import { CartDrawer } from "@/components/CartDrawer";
+import { CartaOrderButton, CartaOrderBar } from "@/components/CartaOrderButton";
 import { Footer } from "@/components/Footer";
 import { site } from "@/lib/site";
 import { waLink } from "@/lib/whatsapp";
@@ -24,21 +25,25 @@ export default function CartaPage() {
             <ArrowLeft className="h-4 w-4" aria-hidden />
             <Logo height={34} priority />
           </Link>
-          <a
-            href={waLink("Hola GourBar! Tengo una consulta sobre la carta.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-terracota px-4 py-2 text-xs font-semibold text-cream"
-          >
-            <MessageCircle className="h-4 w-4" aria-hidden />
-            Consultar
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href={waLink("Hola GourBar! Tengo una consulta sobre la carta.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="grid h-9 w-9 place-items-center rounded-full bg-terracota text-cream"
+              aria-label="Consultar por WhatsApp"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden />
+            </a>
+            <CartaOrderButton />
+          </div>
         </div>
       </header>
       <main className="pt-16">
         <MenuSection showPrices />
       </main>
       <Footer />
+      <CartaOrderBar />
       <CartDrawer />
     </>
   );

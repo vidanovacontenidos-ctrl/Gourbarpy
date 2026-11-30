@@ -38,7 +38,7 @@ const products: HeroProduct[] = [
   { itemId: "papas-cheddar", image: "/images/prod-papas.webp", kicker: "Para picar" },
   { itemId: "panini-pollo", image: "/images/dish-panini-pollo.webp", kicker: "Paninis" },
   { itemId: "paraguayita", image: "/images/prod-picada.webp", kicker: "Para compartir" },
-  { itemId: "pizza-pepperoni", image: "/images/prod-pizza.webp", kicker: "Recién horneada" },
+  { itemId: "pizza-pepperoni", image: "/images/pizza-pepperoni.webp", kicker: "Recién horneada" },
 ];
 
 const SHOW_MS = 5200; // tiempo que cada producto queda en escena (sin contar el giro)

@@ -5,7 +5,6 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bike, Minus, Plus, Send, ShoppingBag, Store, Trash2, UtensilsCrossed, X } from "lucide-react";
 import { formatGs } from "@/lib/format";
-import { hasPrices } from "@/lib/menu";
 import { site } from "@/lib/site";
 import { openWhatsApp } from "@/lib/whatsapp";
 import { useApp } from "./providers/AppProvider";
@@ -227,7 +226,7 @@ export function CartDrawer() {
 
               {entries.length > 0 && (
                 <footer className="border-t border-charcoal/10 bg-white px-6 py-5">
-                  {allPriced && hasPrices ? (
+                  {allPriced ? (
                     <div className="flex justify-between font-serif text-xl font-semibold">
                       <span>Subtotal estimado</span>
                       <span className="text-terracota">{formatGs(total)}</span>

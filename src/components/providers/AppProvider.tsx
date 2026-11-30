@@ -9,7 +9,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { getItem, type MenuItem } from "@/lib/menu";
+import { getItem, menuWithPrices, type MenuItem } from "@/lib/menu";
+import { usePathname } from "next/navigation";
 
 export interface CartLine {
   id: string;
@@ -126,13 +127,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const clear = useCallback(() => setLines([]), []);
 
+  const pathname = usePathname();
+  const withPrices = (pathname ?? "").includes("/carta");
+
   const entries = useMemo<CartEntry[]>(
     () =>
       lines.flatMap((l) => {
-        const item = getItem(l.id);
+        const item = withPrices ? menuWithPrices.find((m) => m.id === l.id) : getItem(l.id);
         return item ? [{ ...l, item, subtotal: (item.price ?? 0) * l.qty }] : [];
       }),
-    [lines],
+    [lines, withPrices],
   );
 
   const count = useMemo(() => entries.reduce((acc, e) => acc + e.qty, 0), [entries]);
