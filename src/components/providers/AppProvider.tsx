@@ -147,9 +147,22 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!site.pricesSheetCsv) return;
     setLive(readCachedLive());
-    fetchLivePrices(site.pricesSheetCsv)
-      .then((m) => Object.keys(m).length && setLive(m))
-      .catch(() => {});
+    const load = () =>
+      fetchLivePrices(site.pricesSheetCsv)
+        .then((m) => {
+          if (Object.keys(m).length) setLive(m);
+        })
+        .catch(() => {});
+    load();
+    // Vuelve a leer la planilla al volver a la pestaña y cada 2 minutos,
+    // así los cambios aparecen sin tener que recargar la página.
+    const onVisible = () => document.visibilityState === "visible" && load();
+    document.addEventListener("visibilitychange", onVisible);
+    const timer = window.setInterval(load, 120_000);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisible);
+      window.clearInterval(timer);
+    };
   }, []);
   const menuLive = useMemo(() => applyLive(menuWithPrices, live), [live]);
 
