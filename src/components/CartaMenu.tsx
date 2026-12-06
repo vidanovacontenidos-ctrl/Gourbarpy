@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
-import { categories, menuWithPrices, type CategoryId } from "@/lib/menu";
+import { categories, type CategoryId } from "@/lib/menu";
+import { useApp } from "./providers/AppProvider";
 import { DishCompact } from "./DishCompact";
 
 const norm = (s: string) =>
@@ -13,6 +14,7 @@ const norm = (s: string) =>
  * pestañas fijas que siguen el scroll y buscador. Pensada primero para el celular.
  */
 export function CartaMenu() {
+  const { menuLive: menuWithPrices } = useApp();
   const [active, setActive] = useState<CategoryId>(categories[0].id);
   const [query, setQuery] = useState("");
   const chipsRef = useRef<HTMLDivElement>(null);
@@ -24,8 +26,17 @@ export function CartaMenu() {
       q
         ? menuWithPrices.filter((i) => norm(`${i.name} ${i.description ?? ""}`).includes(q))
         : [],
-    [q],
+    [q, menuWithPrices],
   );
+
+  // Llegando desde la página principal con #cat-… : ir directo a esa sección
+  useEffect(() => {
+    const id = window.location.hash.replace("#cat-", "");
+    if (id && categories.some((c) => c.id === id)) {
+      window.setTimeout(() => goTo(id as CategoryId), 250);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Pestaña activa según la sección visible
   useEffect(() => {

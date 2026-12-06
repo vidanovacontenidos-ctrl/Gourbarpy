@@ -39,6 +39,8 @@ export interface MenuItem {
   onRequest?: boolean;
   /** Unidad del precio, ej. "c/u" */
   unit?: string;
+  /** Agotado hoy (lo marca la planilla de precios) */
+  soldOut?: boolean;
 }
 
 export const categories: Category[] = [
@@ -134,7 +136,7 @@ export const menu: MenuItem[] = [
     cutout: "/images/dish-empanadas-caseras.webp",
     tags: ["Caseras"],
   },
-  { id: "empanada-cebolla", name: "Empanada de cebolla", description: "Cebolla, huevo y queso.", category: "picadas", cutout: "/images/dish-empanada-cebolla.webp", unit: "c/u" },
+  { id: "empanada-desmechado", name: "Empanada de desmechado", description: "Carne desmechada con queso cheddar, bien jugosa.", category: "picadas", cutout: "/images/prod-empanadas.webp", unit: "c/u" },
   {
     id: "picada-milanesitas",
     name: "Picada de milanesitas",
@@ -198,11 +200,11 @@ export const menu: MenuItem[] = [
   },
   {
     id: "panini-lomito",
-    name: "Panini de lomito",
+    name: "Lomito en pan ciabatta",
     description: "Tomate, huevo, queso, cebolla caramelizada, panceta y salsa de la casa.",
     category: "paninis",
     image: "/images/ciabatta-carne.webp",
-    cutout: "/images/dish-panini-vacio.webp",
+    cutout: "/images/dish-panini-lomito.webp",
     featured: true,
   },
 
@@ -266,16 +268,16 @@ export const prices: Record<string, number> = {
   "pizza-champinones": 60000,
   "pizza-palmitos": 60000,
   "empanadas-caseras": 7500,
-  "empanada-cebolla": 7500,
+  "empanada-desmechado": 8000,
   "picada-milanesitas": 45000,
-  "picada-milanesitas-especial": 70000,
+  "picada-milanesitas-especial": 60000,
   "picana-al-ajo": 65000,
   paraguayita: 100000,
   "picada-gourbar": 120000,
   "marineritas-mandioca": 60000,
   "panini-pollo": 35000,
   "panini-jamon-crudo": 35000,
-  "panini-lomito": 35000,
+  "panini-lomito": 55000,
   "calzone-jamon": 55000,
   "calzone-pollo": 60000,
   "calzone-pepperoni": 65000,

@@ -84,7 +84,7 @@ export function Location() {
             <iframe
               title={`Mapa de ubicación de ${site.name}`}
               src={site.mapsEmbed}
-              className="absolute inset-0 h-full w-full grayscale invert-[0.9] hue-rotate-180 contrast-[0.9]"
+              className="absolute inset-0 h-full w-full"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen

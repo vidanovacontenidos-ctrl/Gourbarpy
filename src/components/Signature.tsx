@@ -103,7 +103,7 @@ export function Signature() {
 
   const outro = (
     <a
-      href="#menu"
+      href="/carta/"
       className="group flex h-[64svh] max-h-[620px] w-[70vw] shrink-0 snap-start flex-col items-center justify-center rounded-[2rem] border border-dashed border-cream/20 text-center transition hover:border-terracota-light sm:w-[40vw] lg:h-[72vh] lg:w-[24vw]"
     >
       <span className="grid h-20 w-20 place-items-center rounded-full bg-terracota transition group-hover:scale-110">

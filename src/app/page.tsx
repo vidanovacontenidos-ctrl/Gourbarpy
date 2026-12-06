@@ -4,7 +4,7 @@ import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { ProductStage } from "@/components/ProductStage";
 import { Signature } from "@/components/Signature";
-import { MenuSection } from "@/components/MenuSection";
+import { MenuTeaser } from "@/components/MenuTeaser";
 import { Experience } from "@/components/Experience";
 import { InstagramFeed } from "@/components/InstagramFeed";
 import { Location } from "@/components/Location";
@@ -18,10 +18,10 @@ export default function HomePage() {
   return (
     <>
       <a
-        href="#menu"
+        href="/carta/"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-cream focus:px-4 focus:py-2 focus:text-charcoal"
       >
-        Saltar al menú
+        Ir a la carta
       </a>
       <ScrollProgress />
       <Navbar />
@@ -30,7 +30,7 @@ export default function HomePage() {
         <Marquee />
         <ProductStage />
         <Signature />
-        <MenuSection />
+        <MenuTeaser />
         <Experience />
         <InstagramFeed />
         <Location />

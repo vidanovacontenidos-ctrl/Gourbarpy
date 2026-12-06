@@ -1,21 +1,42 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { Bike, Minus, Plus, Send, ShoppingBag, Store, Trash2, UtensilsCrossed, X } from "lucide-react";
+import { Bike, CheckCircle2, Minus, Plus, Send, ShoppingBag, Store, Trash2, UtensilsCrossed, X } from "lucide-react";
 import { formatGs } from "@/lib/format";
 import { site } from "@/lib/site";
 import { openWhatsApp } from "@/lib/whatsapp";
 import { useApp } from "./providers/AppProvider";
 import { PedidosYaLink } from "./PedidosYaLink";
 
-type Mode = "delivery" | "retiro";
+type Mode = "mesa" | "delivery" | "retiro";
 type Payment = "Efectivo" | "Transferencia" | "Tarjeta (POS)";
 
 export function CartDrawer() {
   const { cartOpen, closeCart, entries, total, count, add, setQty, remove, clear } = useApp();
-  const [mode, setMode] = useState<Mode>("delivery");
+  const pathname = usePathname();
+  const inCarta = (pathname ?? "").includes("/carta");
+  const [mode, setMode] = useState<Mode>(inCarta ? "mesa" : "delivery");
+  const [table, setTable] = useState("");
+  const [sent, setSent] = useState(false);
+
+  // Número de mesa desde el QR (?mesa=5)
+  useEffect(() => {
+    const m = new URLSearchParams(window.location.search).get("mesa");
+    if (m) setTable(m.replace(/[^0-9a-zA-Z]/g, "").slice(0, 4));
+  }, []);
+
+  // Al cerrar después de enviar, el pedido se vacía para empezar de cero.
+  const close = () => {
+    if (sent) {
+      clear();
+      setSent(false);
+      setNotes("");
+    }
+    closeCart();
+  };
   const [name, setName] = useState("");
   const [address, setAddress] = useState("");
   const [reference, setReference] = useState("");
@@ -29,7 +50,8 @@ export function CartDrawer() {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (entries.length === 0) return setError("Agregá al menos un plato a tu pedido.");
-    if (!name.trim()) return setError("Contanos tu nombre.");
+    if (mode === "mesa" && !table.trim()) return setError("Decinos el número de tu mesa.");
+    if (mode !== "mesa" && !name.trim()) return setError("Contanos tu nombre.");
     if (mode === "delivery" && !address.trim()) return setError("Necesitamos la dirección de entrega.");
     setError("");
 
@@ -38,7 +60,17 @@ export function CartDrawer() {
         ? `• ${e.qty} x ${e.item.name} — ${formatGs(e.subtotal)}`
         : `• ${e.qty} x ${e.item.name}`,
     );
-    const message = [
+    const message = (mode === "mesa"
+      ? [
+          `🍽️ *Pedido de la Mesa ${table.trim()}*`,
+          "",
+          ...lines,
+          "",
+          allPriced ? `*Subtotal: ${formatGs(total)}*` : null,
+          name.trim() ? `👤 ${name.trim()}` : null,
+          notes.trim() ? `📝 Notas: ${notes.trim()}` : null,
+        ]
+      : [
       `¡Hola ${site.name}! 🧡 Quiero hacer un pedido:`,
       "",
       ...lines,
@@ -55,11 +87,12 @@ export function CartDrawer() {
       mode === "delivery"
         ? "¿Me confirman el total y el costo de envío? ¡Gracias!"
         : "¿Me confirman el total y el horario de retiro? ¡Gracias!",
-    ]
+    ])
       .filter((l): l is string => l !== null)
       .join("\n");
 
     openWhatsApp(message);
+    setSent(true);
   };
 
   return (
@@ -70,7 +103,7 @@ export function CartDrawer() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={closeCart}
+            onClick={close}
             className="fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm"
             aria-hidden
           />
@@ -79,12 +112,12 @@ export function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 320, damping: 34 }}
-            className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-cream text-charcoal shadow-lift"
+            className="fixed right-0 top-0 z-50 flex h-[100dvh] w-full max-w-md flex-col bg-cream text-charcoal shadow-lift"
             role="dialog"
             aria-modal="true"
             aria-labelledby="cart-title"
           >
-            <header className="flex items-center justify-between border-b border-charcoal/10 px-6 py-5">
+            <header className="flex items-center justify-between border-b border-charcoal/10 px-5 py-4">
               <div>
                 <h2 id="cart-title" className="font-serif text-2xl font-semibold">Tu pedido</h2>
                 <p className="text-xs text-charcoal-500">
@@ -93,7 +126,7 @@ export function CartDrawer() {
               </div>
               <button
                 type="button"
-                onClick={closeCart}
+                onClick={close}
                 className="grid h-10 w-10 place-items-center rounded-full hover:bg-cream-200"
                 aria-label="Cerrar pedido"
               >
@@ -102,8 +135,30 @@ export function CartDrawer() {
             </header>
 
             <form onSubmit={submit} className="flex flex-1 flex-col overflow-hidden">
-              <div className="flex-1 overflow-y-auto px-6 py-5">
-                {entries.length === 0 ? (
+              <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5">
+                {sent ? (
+                  <div className="flex flex-col items-center py-14 text-center">
+                    <CheckCircle2 className="h-14 w-14 text-[#25D366]" aria-hidden />
+                    <p className="mt-4 font-serif text-2xl">¡Pedido listo!</p>
+                    <p className="mt-2 max-w-xs text-sm text-charcoal-500">
+                      Se abrió WhatsApp con tu pedido. Tocá <strong>enviar</strong> ahí y te lo confirmamos enseguida.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        clear();
+                        setSent(false);
+                        setNotes("");
+                      }}
+                      className="btn-dark mt-6"
+                    >
+                      Hacer otro pedido
+                    </button>
+                    <button type="button" onClick={() => setSent(false)} className="mt-3 text-xs font-medium text-charcoal-500 underline-offset-4 hover:underline">
+                      Volver a mi pedido
+                    </button>
+                  </div>
+                ) : entries.length === 0 ? (
                   <div className="flex flex-col items-center py-14 text-center">
                     <span className="grid h-16 w-16 place-items-center rounded-full bg-cream-200">
                       <ShoppingBag className="h-7 w-7 text-terracota" aria-hidden />
@@ -113,9 +168,15 @@ export function CartDrawer() {
                       Recorré el menú y agregá tus platos favoritos. Te armamos el mensaje para
                       WhatsApp.
                     </p>
-                    <a href="#menu" onClick={closeCart} className="btn-dark mt-6">
-                      Ver el menú
-                    </a>
+                    {inCarta ? (
+                      <button type="button" onClick={close} className="btn-dark mt-6">
+                        Ver la carta
+                      </button>
+                    ) : (
+                      <a href="/carta/" className="btn-dark mt-6">
+                        Ver la carta
+                      </a>
+                    )}
                   </div>
                 ) : (
                   <>
@@ -167,17 +228,18 @@ export function CartDrawer() {
                     {/* Modalidad */}
                     <fieldset className="mt-8">
                       <legend className="label">¿Cómo lo querés?</legend>
-                      <div className="grid grid-cols-2 gap-2">
+                      <div className={`grid gap-2 ${inCarta ? "grid-cols-3" : "grid-cols-2"}`}>
                         {([
+                          ...(inCarta ? [{ id: "mesa", label: "En la mesa", icon: UtensilsCrossed }] : []),
                           { id: "delivery", label: "Delivery", icon: Bike },
-                          { id: "retiro", label: "Retiro en local", icon: Store },
-                        ] as const).map((o) => (
+                          { id: "retiro", label: inCarta ? "Retiro" : "Retiro en local", icon: Store },
+                        ] as { id: Mode; label: string; icon: typeof Bike }[]).map((o) => (
                           <button
                             key={o.id}
                             type="button"
                             onClick={() => setMode(o.id)}
                             aria-pressed={mode === o.id}
-                            className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-3 text-sm font-semibold transition ${
+                            className={`flex items-center justify-center gap-1.5 rounded-xl border px-2 py-3 text-[13px] font-semibold transition sm:text-sm ${
                               mode === o.id
                                 ? "border-charcoal bg-charcoal text-cream"
                                 : "border-charcoal/15 bg-white hover:border-charcoal/40"
@@ -191,8 +253,14 @@ export function CartDrawer() {
                     </fieldset>
 
                     <div className="mt-5 space-y-4">
+                      {mode === "mesa" && (
+                        <div>
+                          <label htmlFor="c-table" className="label">Número de mesa</label>
+                          <input id="c-table" className="field" inputMode="numeric" value={table} onChange={(e) => setTable(e.target.value.slice(0, 4))} placeholder="Ej.: 5" />
+                        </div>
+                      )}
                       <div>
-                        <label htmlFor="c-name" className="label">Nombre</label>
+                        <label htmlFor="c-name" className="label">Nombre{mode === "mesa" ? " (opcional)" : ""}</label>
                         <input id="c-name" className="field" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder="Ej.: María Benítez" />
                       </div>
                       {mode === "delivery" && (
@@ -207,6 +275,7 @@ export function CartDrawer() {
                           </div>
                         </>
                       )}
+                      {mode !== "mesa" && (
                       <div>
                         <label htmlFor="c-pay" className="label">Forma de pago</label>
                         <select id="c-pay" className="field" value={payment} onChange={(e) => setPayment(e.target.value as Payment)}>
@@ -215,24 +284,32 @@ export function CartDrawer() {
                           <option>Tarjeta (POS)</option>
                         </select>
                       </div>
+                      )}
                       <div>
                         <label htmlFor="c-notes" className="label">Notas (opcional)</label>
                         <textarea id="c-notes" rows={2} className="field resize-none" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Sin cebolla, punto de la carne, horario…" />
                       </div>
                     </div>
+                    {mode !== "mesa" && (
+                      <div className="mt-8 border-t border-charcoal/10 pt-5 text-center">
+                        <p className="text-[11px] text-charcoal-500">{site.deliveryNote}</p>
+                        <p className="mt-3 text-xs text-charcoal-500">¿Preferís pagar en la app?</p>
+                        <PedidosYaLink variant="solid" className="mt-2 w-full !py-3" />
+                      </div>
+                    )}
                   </>
                 )}
               </div>
 
-              {entries.length > 0 && (
-                <footer className="border-t border-charcoal/10 bg-white px-6 py-5">
+              {entries.length > 0 && !sent && (
+                <footer className="border-t border-charcoal/10 bg-white px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
                   {allPriced ? (
-                    <div className="flex justify-between font-serif text-xl font-semibold">
-                      <span>Subtotal estimado</span>
+                    <div className="flex justify-between font-serif text-lg font-semibold">
+                      <span>Subtotal</span>
                       <span className="text-terracota">{formatGs(total)}</span>
                     </div>
                   ) : (
-                    <p className="rounded-xl bg-cream-100 px-4 py-3 text-sm text-charcoal-700">
+                    <p className="text-xs text-charcoal-700">
                       <strong className="font-semibold">{count} {count === 1 ? "plato" : "platos"}</strong> en tu
                       pedido. Te confirmamos el precio total{mode === "delivery" ? " y el costo de envío" : ""} por
                       WhatsApp.
@@ -243,17 +320,10 @@ export function CartDrawer() {
                       {error}
                     </p>
                   )}
-                  <button type="submit" className="btn mt-4 w-full bg-[#25D366] !py-4 text-white hover:bg-[#1ebe5a]">
+                  <button type="submit" className="btn mt-3 w-full bg-[#25D366] !py-3.5 text-white hover:bg-[#1ebe5a]">
                     <Send className="h-4 w-4" aria-hidden />
-                    Enviar pedido por WhatsApp
+                    {mode === "mesa" ? "Enviar pedido a la moza" : "Enviar pedido por WhatsApp"}
                   </button>
-                  <p className="mt-2 text-center text-[11px] text-charcoal-500">
-                    {site.deliveryNote}
-                  </p>
-                  <div className="mt-4 border-t border-charcoal/10 pt-4 text-center">
-                    <p className="text-xs text-charcoal-500">¿Preferís pagar en la app?</p>
-                    <PedidosYaLink variant="solid" className="mt-2 w-full !py-3" />
-                  </div>
                 </footer>
               )}
             </form>

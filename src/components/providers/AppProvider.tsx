@@ -11,6 +11,8 @@ import {
 } from "react";
 import { getItem, menuWithPrices, type MenuItem } from "@/lib/menu";
 import { usePathname } from "next/navigation";
+import { applyLive, fetchLivePrices, readCachedLive, type LiveMap } from "@/lib/livePrices";
+import { site } from "@/lib/site";
 
 export interface CartLine {
   id: string;
@@ -38,16 +40,25 @@ interface AppContextValue {
   openReservation: () => void;
   closeReservation: () => void;
   lastAdded: string | null;
+  /** Carta con precios y disponibilidad en vivo (planilla de Google Sheets). */
+  menuLive: MenuItem[];
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
-const STORAGE_KEY = "gourbar-cart-v1";
+const STORAGE_KEY = "gourbar-cart-v2";
+/** El pedido guardado vence a las 3 horas: así no aparecen cantidades de otra visita. */
+const MAX_AGE_MS = 3 * 60 * 60 * 1000;
 
 function readStorage(): CartLine[] {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
-    const parsed = JSON.parse(raw) as CartLine[];
+    const saved = JSON.parse(raw) as { at?: number; lines?: CartLine[] };
+    if (!saved.at || Date.now() - saved.at > MAX_AGE_MS) {
+      window.localStorage.removeItem(STORAGE_KEY);
+      return [];
+    }
+    const parsed = saved.lines;
     if (!Array.isArray(parsed)) return [];
     return parsed.filter((l) => typeof l.id === "string" && l.qty > 0 && getItem(l.id));
   } catch {
@@ -57,7 +68,8 @@ function readStorage(): CartLine[] {
 
 function writeStorage(lines: CartLine[]): void {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
+    if (lines.length === 0) window.localStorage.removeItem(STORAGE_KEY);
+    else window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ at: Date.now(), lines }));
   } catch {
     /* almacenamiento no disponible: el carrito funciona igual en memoria */
   }
@@ -130,13 +142,24 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const withPrices = (pathname ?? "").includes("/carta");
 
+  // Precios en vivo: primero lo guardado, después la planilla actualizada.
+  const [live, setLive] = useState<LiveMap>({});
+  useEffect(() => {
+    if (!site.pricesSheetCsv) return;
+    setLive(readCachedLive());
+    fetchLivePrices(site.pricesSheetCsv)
+      .then((m) => Object.keys(m).length && setLive(m))
+      .catch(() => {});
+  }, []);
+  const menuLive = useMemo(() => applyLive(menuWithPrices, live), [live]);
+
   const entries = useMemo<CartEntry[]>(
     () =>
       lines.flatMap((l) => {
-        const item = withPrices ? menuWithPrices.find((m) => m.id === l.id) : getItem(l.id);
+        const item = withPrices ? menuLive.find((m) => m.id === l.id) : getItem(l.id);
         return item ? [{ ...l, item, subtotal: (item.price ?? 0) * l.qty }] : [];
       }),
-    [lines, withPrices],
+    [lines, withPrices, menuLive],
   );
 
   const count = useMemo(() => entries.reduce((acc, e) => acc + e.qty, 0), [entries]);
@@ -164,6 +187,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     },
     closeReservation: () => setReservationOpen(false),
     lastAdded,
+    menuLive,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

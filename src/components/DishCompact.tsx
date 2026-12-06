@@ -9,7 +9,7 @@ import { AddControl } from "./MenuSection";
 export function DishCompact({ item, showPrice = true }: { item: MenuItem; showPrice?: boolean }) {
   const img = item.cutout ?? item.image;
   return (
-    <article className="flex gap-3 rounded-2xl border border-cream/10 bg-cream/[0.03] p-3 sm:p-4">
+    <article className={`flex gap-3 rounded-2xl border border-cream/10 bg-cream/[0.03] p-3 sm:p-4 ${item.soldOut ? "opacity-60" : ""}`}>
       <div className="flex min-w-0 flex-1 flex-col">
         {item.tags?.[0] && (
           <span className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-terracota-light">
@@ -28,7 +28,13 @@ export function DishCompact({ item, showPrice = true }: { item: MenuItem; showPr
               {item.unit ? <span className="ml-1 font-sans text-xs text-cream/50">{item.unit}</span> : null}
             </span>
           ) : null}
-          <AddControl item={item} compact />
+          {item.soldOut ? (
+            <span className="rounded-full border border-cream/20 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-cream/70">
+              Agotado hoy
+            </span>
+          ) : (
+            <AddControl item={item} compact />
+          )}
         </div>
       </div>
       {img && (
@@ -38,7 +44,7 @@ export function DishCompact({ item, showPrice = true }: { item: MenuItem; showPr
             alt={item.name}
             fill
             sizes="128px"
-            className="object-contain drop-shadow-[0_12px_14px_rgba(0,0,0,0.6)]"
+            className={`object-contain drop-shadow-[0_12px_14px_rgba(0,0,0,0.6)] ${item.soldOut ? "grayscale" : ""}`}
           />
         </div>
       )}

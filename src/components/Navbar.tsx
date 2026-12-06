@@ -164,7 +164,7 @@ export function Navbar() {
                       transition={{ delay: reduce ? 0 : 0.12 + i * 0.05, duration: 0.4 }}
                     >
                       <a
-                        href={`#${s.id}`}
+                        href={s.id === "menu" ? "/carta/" : `#${s.id}`}
                         onClick={go}
                         aria-current={isActive ? "true" : undefined}
                         className="group flex items-baseline gap-4 py-1.5"

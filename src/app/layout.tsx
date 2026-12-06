@@ -33,8 +33,8 @@ export const metadata: Metadata = {
     "paninis y calzones",
     "delivery hamburguesas",
   ],
-  authors: [{ name: "VDNconsulting by Cesar Notario" }],
-  creator: "VDNconsulting",
+  authors: [{ name: "VNDStudio by Cesar Notario" }],
+  creator: "VNDStudio",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

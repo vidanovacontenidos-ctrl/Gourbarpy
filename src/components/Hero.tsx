@@ -107,7 +107,7 @@ export function Hero() {
 
   const ctaPrimary = {
     carta: (
-      <a href="#menu" className="btn-primary !py-3.5">
+      <a href="/carta/" className="btn-primary !py-3.5">
         <UtensilsCrossed className="h-4 w-4" aria-hidden /> Ver la carta
       </a>
     ),

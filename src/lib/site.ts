@@ -20,9 +20,16 @@ export const site = {
   whatsapp: "595983574477",
   whatsappDisplay: "+595 983 574 477",
   phone: "+595983574477",
-  email: "hola@gourbar.com",
+  email: "gourbarparaguay@gmail.com",
 
   // Tienda oficial en PedidosYa
+  /**
+   * Link CSV de la planilla de precios de Google Sheets
+   * (Archivo › Compartir › Publicar en la web › hoja "Precios" › CSV).
+   * Vacío = se usan los precios de src/lib/menu.ts.
+   */
+  pricesSheetCsv:
+    "https://docs.google.com/spreadsheets/d/e/2PACX-1vQeAas-sRpEmhH5yIXLCzmsta4ZN-i3FCNoR_I1FAX5Ct4mRIPP1YSEkUGmENrZzhg1SGK0ICJagM-3/pub?gid=2048985021&single=true&output=csv",
   pedidosYa: "https://www.pedidosya.com.py/restaurantes/villa-elisa/gourbar---villa-elisa-menu",
 
   instagram: {
@@ -32,7 +39,7 @@ export const site = {
   facebook: "https://www.facebook.com/gourbarparaguay", // verificar
 
   address: {
-    street: "", // completar con la dirección exacta
+    street: "Américo Pico casi Río Ypané 7525",
     city: "Villa Elisa",
     region: "Departamento Central",
     postalCode: "",
@@ -60,7 +67,7 @@ export const site = {
   // Muestra el selector "Aa" para comparar tipografías. Poné false al publicar.
   showTypePicker: false,
 
-  credit: "Sitio creado por VDNconsulting by Cesar Notario · v1.0",
+  credit: "Sitio creado por VNDStudio by Cesar Notario · v1.0",
 } as const;
 
 export type Site = typeof site;

@@ -164,4 +164,4 @@ Ejecutá `npm run build` y subí **el contenido de la carpeta `out/`** a `public
 
 ---
 
-Sitio creado por VDNconsulting by Cesar Notario · v1.0
+Sitio creado por VNDStudio by Cesar Notario · v1.0

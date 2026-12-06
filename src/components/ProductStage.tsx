@@ -253,7 +253,7 @@ export function ProductStage() {
                   {lastAdded === item.id ? "¡Agregado!" : "Agregar al pedido"}
                 </button>
               )}
-              <a href="#menu" className="btn-ghost-light !py-3">
+              <a href="/carta/" className="btn-ghost-light !py-3">
                 Ver la carta
               </a>
             </motion.div>

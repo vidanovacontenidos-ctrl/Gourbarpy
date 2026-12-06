@@ -31,7 +31,7 @@ export function FloatingActions() {
   const active = useActiveSection(watched);
 
   const left: DockItem[] = [
-    { key: "carta", label: "Carta", Icon: UtensilsCrossed, href: "#menu", section: "menu" },
+    { key: "carta", label: "Carta", Icon: UtensilsCrossed, href: "/carta/", section: "menu" },
     { key: "reservar", label: "Reservar", Icon: CalendarDays, onClick: openReservation },
   ];
   const right: DockItem[] = [
