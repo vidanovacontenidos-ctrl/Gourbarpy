@@ -13,7 +13,7 @@ const norm = (s: string) =>
  * Carta para el QR de mesa: una sola lista con todas las categorías,
  * pestañas fijas que siguen el scroll y buscador. Pensada primero para el celular.
  */
-export function CartaMenu() {
+export function CartaMenu({ viewOnly = false }: { viewOnly?: boolean } = {}) {
   const { menuLive: menuWithPrices } = useApp();
   const [active, setActive] = useState<CategoryId>(categories[0].id);
   const [query, setQuery] = useState("");
@@ -79,7 +79,7 @@ export function CartaMenu() {
         <h1 id="carta-title" className="display text-4xl text-cream sm:text-5xl">
           La carta
         </h1>
-        <p className="mt-1 text-sm text-cream/55">Precios en Guaraníes · Imágenes referenciales</p>
+        <p className="mt-1 text-sm text-cream/55">{viewOnly ? "Precios en Guaraníes · Para pedir, llamá a tu mozo/a" : "Precios en Guaraníes · Imágenes referenciales"}</p>
 
         <label className="relative mt-5 block">
           <span className="sr-only">Buscar un plato</span>
@@ -142,7 +142,7 @@ export function CartaMenu() {
             </p>
             <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
               {results.map((item) => (
-                <DishCompact key={item.id} item={item} />
+                <DishCompact key={item.id} item={item} viewOnly={viewOnly} />
               ))}
             </div>
           </div>
@@ -162,7 +162,7 @@ export function CartaMenu() {
                   )}
                   <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                     {items.map((item) => (
-                      <DishCompact key={item.id} item={item} />
+                      <DishCompact key={item.id} item={item} viewOnly={viewOnly} />
                     ))}
                   </div>
                 </section>

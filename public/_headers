@@ -15,9 +15,3 @@
 /images/*
   Cache-Control: public, max-age=2592000
 
-# La carta en PDF (QR de mesa): sin CSP para que el visor del celular la abra bien
-/menu.pdf
-  ! Content-Security-Policy
-  Content-Type: application/pdf
-  Content-Disposition: inline; filename="Carta-GourBar.pdf"
-  Cache-Control: public, max-age=300
